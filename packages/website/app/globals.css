@@ -1,0 +1,118 @@
+@import 'tailwindcss';
+
+:root {
+  --lime: #c8f135;
+  --black: #0a0a0a;
+  --offwhite: #f0ede6;
+  --gray: #888;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--black);
+  color: var(--offwhite);
+  font-family: var(--font-roboto), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-roboto), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-roboto), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+pre,
+code {
+  font-family: var(--font-roboto-mono), monospace;
+  letter-spacing: 0em;
+}
+
+/* Page load fade-in (opacity only so body never creates a containing block for position: fixed) */
+body {
+  animation: pageFadeIn 0.5s ease-out;
+}
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Noise texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.4;
+}
+
+/* Code */
+pre {
+  font-family: var(--font-roboto-mono), monospace;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+  background: #222;
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c8f135;
+}
+
+/* Selection */
+::selection {
+  background: var(--lime);
+  color: var(--black);
+}
+
+/* Smooth underline animation for links */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Responsive: stack grid columns on small screens */
+@media (max-width: 768px) {
+  section[style*='grid-template-columns: repeat(4, 1fr)'],
+  section[style*='grid-template-columns: 1fr 1fr'],
+  section[style*='gridTemplateColumns'] {
+    grid-template-columns: 1fr !important;
+  }
+}

@@ -3,3 +3,6 @@ dist
 out
 coverage
 pnpm-lock.yaml
+.next
+*.tsbuildinfo
+next-env.d.ts

@@ -3,6 +3,9 @@ dist/
 out/
 out-test/
 dist-types/
+.next/
+*.tsbuildinfo
+next-env.d.ts
 .vscode-test/
 .vscode-te
 coverage/
