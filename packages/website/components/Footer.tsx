@@ -190,19 +190,19 @@ export default function Footer() {
             {col.custom
               ? col.custom
               : col.links?.map((l) => (
-                <p key={l.label} style={{ marginBottom: '0.6rem' }}>
-                  <motion.a
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    initial={normalStyle}
-                    whileHover={hoverStyle}
-                    style={{ fontSize: '0.82rem', textDecoration: 'none', ...normalStyle }}
-                  >
-                    {l.label}
-                  </motion.a>
-                </p>
-              ))}
+                  <p key={l.label} style={{ marginBottom: '0.6rem' }}>
+                    <motion.a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      initial={normalStyle}
+                      whileHover={hoverStyle}
+                      style={{ fontSize: '0.82rem', textDecoration: 'none', ...normalStyle }}
+                    >
+                      {l.label}
+                    </motion.a>
+                  </p>
+                ))}
           </div>
         ))}
       </motion.div>
